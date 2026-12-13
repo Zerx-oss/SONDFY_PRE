@@ -1,0 +1,18 @@
+services:
+  sondfy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sondfy
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      JWT_SECRET: ${JWT_SECRET:-change-this-local-secret-before-public-deploy}
+      SOUNDCLOUD_CLIENT_ID: ${SOUNDCLOUD_CLIENT_ID}
+      SOUNDCLOUD_CLIENT_SECRET: ${SOUNDCLOUD_CLIENT_SECRET}
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
